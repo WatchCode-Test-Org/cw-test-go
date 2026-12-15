@@ -5,3 +5,5 @@
 Written for CodeWatch: no well-known vulnerable app with a usable license exists for this language.
 
 `expected-findings.json` lists what the planted fixtures must produce for SAST, SCA, CBOM, IaC and Secrets.
+
+Gate test: this pull request only changes the README.
