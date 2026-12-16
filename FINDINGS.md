@@ -1,12 +1,13 @@
 # Planted findings: cw-test-go
 
-52 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+68 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 7 |
 | SCA | 4 |
 | CBOM | 14 |
+| AI-BOM | 15 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -49,6 +50,26 @@
 | cbom-12 | RSA-2048 private key | `qa-fixtures/crypto/certs/server.key` |
 | cbom-13 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-14 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
+
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | gpt-4o-mini | `qa-fixtures/ai/ai_use.go:19` |
+| aibom-02 | Model | text-embedding-3-small | `qa-fixtures/ai/ai_use.go:20` |
+| aibom-03 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/ai_use.go:25` |
+| aibom-04 | Model | gpt-4.1 | `qa-fixtures/ai/ai_use.go:28` |
+| aibom-05 | Model | llama3.1:8b | `qa-fixtures/ai/ai_use.go:32` |
+| aibom-06 | Model | tiny-qa.gguf | `qa-fixtures/ai/models/tiny-qa.gguf` |
+| aibom-07 | AI service | Anthropic API | `qa-fixtures/ai/ai_use.go:8` |
+| aibom-08 | AI service | Ollama | `qa-fixtures/ai/ai_use.go:31` |
+| aibom-09 | AI service | OpenAI API | `qa-fixtures/ai/ai_use.go:10` |
+| aibom-10 | AI service | Mistral AI API | `qa-fixtures/ai/ai_use.go:35` |
+| aibom-11 | Library | github.com/anthropics/anthropic-sdk-go v1.17.0 | `qa-fixtures/ai/ai_use.go:8` |
+| aibom-12 | Library | github.com/openai/openai-go v1.12.0 | `qa-fixtures/ai/ai_use.go:10` |
+| aibom-13 | Library | github.com/tmc/langchaingo v0.1.14 | `qa-fixtures/ai/ai_use.go:11` |
+| aibom-14 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-15 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
 
 ## IaC: misconfigurations
 
@@ -93,6 +114,8 @@ Safe code next to the flaws. A finding here is a false positive.
 
 - `main.go:30`: Parameterized query (not CWE-89)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/ai_use.go:14`: Model name in a comment (not AI)
+- `qa-fixtures/ai/ai_use.go:15`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 
