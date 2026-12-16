@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/anthropics/anthropic-sdk-go"
-	"github.com/ollama/ollama/api"
+	"github.com/openai/openai-go/option"
 	openaisdk "github.com/openai/openai-go"
 	"github.com/tmc/langchaingo/llms/openai"
 )
@@ -27,8 +27,9 @@ func Claude(ctx context.Context) {
 
 func Chain() { openai.New(openai.WithModel("gpt-4.1")) }
 
-func Local(ctx context.Context, c *api.Client) {
-	c.Chat(ctx, &api.ChatRequest{Model: "llama3.1:8b"}, nil)
+func Local(ctx context.Context) {
+	client := openaisdk.NewClient(option.WithBaseURL("http://localhost:11434/v1"))
+	client.Completions.New(ctx, openaisdk.CompletionNewParams{Model: "llama3.1:8b"})
 }
 
-func Direct() { http.Get("https://api.mistral.ai/v1/chat/completions") }
+func Direct() (*http.Response, error) { return http.Get("https://api.mistral.ai/v1/chat/completions") }

@@ -7,7 +7,7 @@
   "sast": 20,
   "sca": 37,
   "cbom": 19,
-  "aibom": 16,
+  "aibom": 15,
   "iac": 60,
   "secrets": 11
  },
@@ -268,7 +268,7 @@
    "id": "aibom-05",
    "type": "aibom",
    "file": "qa-fixtures/ai/ai_use.go",
-   "line": 31,
+   "line": 32,
    "title": "llama3.1:8b",
    "kind": "Model",
    "asset": "llama3.1:8b",
@@ -298,7 +298,7 @@
    "id": "aibom-08",
    "type": "aibom",
    "file": "qa-fixtures/ai/ai_use.go",
-   "line": 9,
+   "line": 31,
    "title": "Ollama",
    "kind": "AI service",
    "asset": "Ollama",
@@ -318,7 +318,7 @@
    "id": "aibom-10",
    "type": "aibom",
    "file": "qa-fixtures/ai/ai_use.go",
-   "line": 34,
+   "line": 35,
    "title": "Mistral AI API",
    "kind": "AI service",
    "asset": "Mistral AI API",
@@ -338,16 +338,6 @@
    "id": "aibom-12",
    "type": "aibom",
    "file": "qa-fixtures/ai/ai_use.go",
-   "line": 9,
-   "title": "github.com/ollama/ollama v0.12.10",
-   "kind": "Library",
-   "asset": "github.com/ollama/ollama v0.12.10",
-   "detected_today": true
-  },
-  {
-   "id": "aibom-13",
-   "type": "aibom",
-   "file": "qa-fixtures/ai/ai_use.go",
    "line": 10,
    "title": "github.com/openai/openai-go v1.12.0",
    "kind": "Library",
@@ -355,7 +345,7 @@
    "detected_today": true
   },
   {
-   "id": "aibom-14",
+   "id": "aibom-13",
    "type": "aibom",
    "file": "qa-fixtures/ai/ai_use.go",
    "line": 11,
@@ -365,7 +355,7 @@
    "detected_today": true
   },
   {
-   "id": "aibom-15",
+   "id": "aibom-14",
    "type": "aibom",
    "file": "qa-fixtures/ai/.mcp.json",
    "line": 3,
@@ -375,7 +365,7 @@
    "detected_today": true
   },
   {
-   "id": "aibom-16",
+   "id": "aibom-15",
    "type": "aibom",
    "file": "qa-fixtures/ai/.mcp.json",
    "line": 8,
